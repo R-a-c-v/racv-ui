@@ -7,6 +7,11 @@ import '../styles/app.css'
 import logo from '/racv.png'
 import uta from '/uta.png'
 import { useNavigate, useLocation } from 'react-router-dom';
+import ilha from '../assets/tree-palm.png'
+import casa from '../assets/house.png'
+import inicio from '../assets/building-complex.png'
+import atencao from '../assets/circle-letter-i.png'
+
 
 export default function  HomeHead(props) {
   const  sessaoUser = localStorage.getItem("dados")
@@ -64,23 +69,29 @@ export default function  HomeHead(props) {
   }
   
   return (
-    <nav className='fitro-head'>
-        <ul className= {
-          props.estado === undefined?
-          'fitro-head'     
-          :props.estado?
-          'fitro-head': 
-          'bodirazoes-opacidade' 
-        }>
-            <button onClick={home} className='rac-btn'><img  src={logo} alt="RACV Logo" onClick={home} style={{ width: "170px", height: "50px", marginLeft:"50px", marginTop:"8px" }}/></button>
-                        { sessaoUser?
-            <li> <button className='login_btn' type='submit' onClick={sair}>Sair</button></li>
-            :x
-            }
-            <li> Por rmfortes@uta.cv</li>
-            <li> Missão</li>
 
-        </ul>   
-     </nav>
+    <nav >
+        <ul >
+            <picture>
+              <img  src={logo} alt="RACV Logo" onClick={home}/>
+              <p className='rent'>Rent a Car Cabo verde</p>
+            </picture>
+            
+            <li >
+              <img src={casa} alt="" className='pic-menu' />
+              <a href="https://github.com/Ruifortescv" target="_blank"> Rui fortes</a>
+              </li>
+    
+            <li id="inicio">
+              <img src={atencao} alt="" className='pic-menu' />
+              <a href="#missao"> Missão</a>
+            </li>
+            <li >
+              <img src={ilha} alt="" className='pic-menu' />
+              <a href="#ilhas"> Ilhas</a>
+            </li>
+        </ul>
+      </nav>
+
   )
 }

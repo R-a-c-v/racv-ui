@@ -2,7 +2,7 @@ import React from 'react'
 import logo from '/foto.jpeg'
 import '../styles/app.css'
 function cambio(){
-   
+   console.log(car.fotografia)
 }
 export default function  CarCard({ car, anunciante, nome,ilha,link}) {
    return (

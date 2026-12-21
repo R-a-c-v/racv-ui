@@ -1,5 +1,291 @@
   /*body { font-family: Inter, system-ui, Arial; margin: 0; padding: 0; background:#e3e3e6; color:#222 }*/
 
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+:root{
+  /* Cores principais */
+  --racv-primary: #102B4E;
+  --racv-accent: #D6A63B;
+
+  /* Cores neutras */
+  --racv-white: #FFFFFF;
+  --racv-background: #F3F5F7;
+  --racv-text: #303A46;
+  --racv-muted: #77818D;
+
+  /* Tipografia */
+  --font-primary: 'Inter', sans-serif;  
+  --font-secondary: 'Playfair Display', serif;
+}
+
+nav{
+      
+  display: inline-block ;
+  background: #102B4E;
+  height: 85px;
+  width: 100%;
+  color: white;
+}
+ul{
+    margin-right: 24vw;
+ 
+}
+picture{
+  display: inline-block;
+   
+}
+  
+picture > img {
+
+   width: 14vw;
+   height: 8vh;
+   display:inline-block;
+   margin-left: 3vw;
+   margin-top: 0.2vw;
+
+}
+.pic-menu{
+    margin-right: 0.4vw;
+}
+picture   > p {
+
+  font-family: var(--font-secondary);
+  margin-left: 4vw;
+  font-size: 1vw;
+   font-weight: 700;
+}
+nav > ul > li {
+  list-style-position: none;
+  position: relative;
+  margin-top: 3.9vh;
+  margin-right: 3vw;
+  font-family: var(--font-secondary);
+  font-weight: 200;
+  border-bottom: 4px solid transparent; 
+  padding-bottom: 1.5vh;
+  font-size: 1.3em;
+}
+
+li:hover {
+   border-bottom-color:var(--racv-accent) ;
+ 
+}
+li:hover .pic-menu {
+    background-color:var(--racv-accent) ;/* Preenche toda a área transparente */
+ 
+}
+nav > ul > li > a{
+      text-decoration: none;
+    color: inherit;
+
+}
+.main-imagem{
+  
+  height:500px;
+  
+  background-image: url("painel.jpg");
+  background-size: cover;   /* mostra tudo sem cortar */
+  background-position: right center;
+}
+.main-apresentacao{
+  margin-top: 190px;
+  min-height:470px;
+ 
+  background-color:rgba(255, 255, 255, 0.19);
+ }
+figure{
+  position: relative;
+  background-color: #f3f5f700;
+  backdrop-filter: blur(2px);
+  width: 90%;          /* Adapta-se a ecrãs pequenos sem estourar */
+  max-width: 850px;    /* Fica com a mesma largura máxima do form logo abaixo */
+  margin: 0 auto 24px auto; /* Centra na horizontal (auto) e dá 24px de espaço em baixo */
+  padding: 20px;       /* Dá respiro interno entre o texto e o fundo cinzento */
+  box-sizing: border-box;
+  border-radius: 16px;
+ }
+ 
+figure   > h1 {
+  font-family: var(--font-primary); 
+  font-size: 58px;                          /* tamanho grande */
+  font-weight: 700;                         /* mais grosso */
+  color:  var(--racv-primary);                           /* cor chamativa */                                   /* todas letras maiúsculas */
+  text-align: left;
+  text-shadow: 2px 2px 5px rgb(0, 0, 0);
+}
+figure  > h6 {
+  font-family: var(--font-primary); 
+  font-weight: 700;                         /* mais grosso */
+  color:  var(--racv-primary);                           /* cor chamativa */               /* todas letras maiúsculas */
+  text-align: left;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+  margin: 0px;
+ 
+
+}
+form{
+  display: flex;           /* Coloca os 2 selects e o botão lado a lado */
+  flex-wrap: wrap;         /* Desce de linha suavemente no telemóvel */
+  justify-content: center; /* Centra os itens lá dentro */
+  align-items: center;     /* Alinha todos pelo meio na vertical */
+  gap: 10px;               /* Espaço entre eles */
+
+  background: white;
+  width: 90%;              /* Ocupa 90% no telemóvel sem estourar */
+  max-width: 650px;        /* Trava a largura máxima no computador */
+  min-height: 90px;        /* Cresce no telemóvel sem cortar nada */
+  padding: 15px;
+  box-sizing: border-box;
+
+  margin: 0 auto;          /* Centra o form perfeitamente (sem margin-left: 24%!) */
+  border-radius: 20px;
+  box-shadow: 1px 1px 1px black;
+}
+.fitro-locais-geral {
+  display: inline-block;
+
+  background:white;
+   height: 46px;
+  margin:  10px solid black;
+  text-align: center;
+  border: none;
+  border-right: 1px solid transparent;      
+  font-size: 20px;
+  font-weight: 800;
+  font-family: var(--font-secondary);
+  color: var(--racv-primary);
+  font-weight: bolder;
+  border-right: 5px solid #cccccc;
+   } 
+ button.butao {
+  width: 240px;
+  height: 59px;
+  background:var(--racv-accent);
+  border: 1px solid black;
+  color: white;
+   font-size: 20px;
+  border-radius: 20px;
+  font-family: var(--font-secondary);
+  color: var(--racv-primary);
+  font-weight: bolder;
+} 
+.missao {
+  display: flex;
+  flex-direction: row;
+  justify-content: center; /* Centraliza na VERTICAL (eixo principal do column) */
+  align-items: center;     /* Centraliza na HORIZONTAL (substitui align-content) */
+  text-align: center;      /* Garante que textos longos (parágrafos) fiquem centralizados */
+  margin: 10px; 
+}
+.titulo_racv {
+   
+  color:  var(--racv-primary);
+  display: inline-block;
+  text-align: center;
+  font-size: 20px;
+  font-family: var(--font-primary);
+  width: 100%;
+  height: 120px;
+  border-bottom: 3px solid var(--racv-accent);
+  border: auto;
+  font-weight:700 ;
+}
+.logoracv {
+  width: 180px;
+  height: 90px;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.188);
+  height: auto;
+  display: inline-block;
+ }
+
+ .quadro_conteudo_esq {
+  border-left: 150px;
+  display: inline-block;
+  text-align: left;
+  max-height: 290px;
+  width: 400px;
+  padding: 10px;
+  color: rgb(54,54,54);
+  border-right: 3px solid var(--racv-text);
+  margin-top: 50px;
+   
+ }
+
+.quadro_conteudo_dir {
+  display: inline-block;
+  max-height: 190px;
+  width: 400px;
+  text-align: left;
+  color: rgb(54,54,54);
+  margin: 20px; 
+  padding: 10px;
+  border-right: 2px solid var(--racv-text);
+  margin-top: 50px;
+
+
+}
+.ilhas{
+  background-color:white;
+ 
+  max-height: 1300px;
+   padding-bottom: 30px;
+ 
+}
+.ilhas01{
+  width: 270px;
+  height: 200px;
+ 
+}
+.ilhas01:hover{
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+}
+section.ilhas > picture > div.ilhas01 > img{
+  width: 100%;
+  height: 100%;
+ }
+section.ilhas > picture > div.ilhas01 > h2{
+ color: var(--racv-primary);
+ text-align: center;
+ display: block;
+  padding-bottom: 5px;
+}
+.fotos-islands{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content:center ;
+  align-content: center;   
+  gap : 7vw;  
+  }
+ 
+.titulo_ilhas{
+ padding: 10px;
+ margin-left: 2vw;
+   color: var(--racv-primary);
+   
+
+ }
+.titulo_ilhas::after {
+  content: "";
+  display: block;
+  width: 380px; /* Tamanho curto e fixo em qualquer ecrã */
+  height: 3px;
+  background-color: var(--racv-accent);
+  margin-top: 8px;
+  margin-left: 0; 
+}
+footer{
+  display: block;
+   width: 100%;
+  height: 50px;
+  background-color: var(--racv-primary);
+  background-image: url();
+}
 .header {
   background:#0b5cff;
   color:white;
@@ -132,15 +418,12 @@
   font-size: 20px;
 }
 
-.butao {
-  width: 100px;
-  height: 59px;
-  background:#363636;
-  border: 1px solid;
-  color: white;
-  cursor: pointer;
-  font-size: 20px;
-  margin-left:0px;
+
+.icone-button{
+  
+   width: 20px;
+  height: 20px;
+  margin-right: 3px;
 }
 
 .categ-ilha {
@@ -235,9 +518,9 @@ h6 {
 }
 
 .logo-lupa {
-  width: 90px;
-  height: 90px;
-  margin: 0 1px 0 0;
+  width: 60px;
+  height: 60px;
+ 
 }
 
 
@@ -248,19 +531,8 @@ h6 {
   font-size: 25px;
 }
 
-.titulo {
-   font-family: Impact, Charcoal, sans-serif; /* fonte nativa grossa */
-  font-size: 48px;                          /* tamanho grande */
-  font-weight: 400;                         /* mais grosso */
-  color:  white;                           /* cor chamativa */
-  text-transform: uppercase;                /* todas letras maiúsculas */
-  text-align: center;
-  letter-spacing: 2px;
-  padding-top: 50px ;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
 
 
-}
 .titulo-homeuser {
   font-family: Impact, Charcoal, sans-serif; /* fonte nativa grossa */
   font-size: 48px;                          /* tamanho grande */
@@ -273,17 +545,7 @@ h6 {
 
 }
 
-.titulo_um {
-  margin-top: 0px;
-  color:  rgb(54,54,54);
-  display: inline-block;
-  text-align: center;
-  text-transform: capitalize;
-  font-size: 40px;
-  font-family: "Alfa Slab One", serif;
-  width: 100%;
-  height: 50px;
-}
+ 
 .titulo-home {
   margin-top: 0px;
   color:  rgb(54,54,54);
@@ -424,14 +686,7 @@ background-color: rgb(235, 235, 238);
   background: none;
   border: none;
  }
-.bodi-main{
-  display: inline-block;
-  width: 100%;
-  height:600px;
-  background: url("painel.jpg");
-  background-size: cover;   /* mostra tudo sem cortar */
-  background-position: bottom right;
-}
+
 
 .bodi-painel{
   display: inline-block;
@@ -506,33 +761,6 @@ hr{
   background-color: #000;
 }
 
-.quadro_conteudo_esq {
-  display: inline-block;
-  text-align: left;
-  height: 190px;
-  width: 400px;
-  margin-left: 350px;
-  padding-left: 10px;
-  color: rgb(54,54,54);
-  border-left: 1px solid black;
-}
-
-.quadro_conteudo_dir {
-  display: inline-block;
-  height: 190px;
-  width: 400px;
-  text-align: left;
-  color: rgb(54,54,54);
-  margin-left: 50px;
-  border-left: 1px solid black;
-    
-}
-.logoracv {
-  width: 90px;
-  background-color: white;
-  height: auto;
-  display: inline-block;
-}
 
 .logoracvpesq{
   width: 100px;
@@ -544,10 +772,12 @@ hr{
   margin-bottom: 30px;
 }
 .font-racv {
-  font-size: 30px;
+  font-size: 20px;
   margin-bottom: 20px;
-  color:  rgb(54,54,54);
   display: inline-block;
+  color: var(--racv-primary);
+  font-family: var(--font-secondary);
+  font-weight: bolder;
 }
 .modificar-btn{
   background: rgb(54,54,54);
@@ -581,17 +811,7 @@ hr{
   font-size: 20px;
 }
 
-.fitro-locais-geral {
-  background:white;
-  width: 500px;
-  height: 56px;
-  text-align: center;
-  border: 0px solid black;
-  font-size: 20px;
-  border-radius: 0px;
-  margin: 10px 0px 0px 450px ;
-  font-weight: 800px;
-}
+
 
 .fitro-locais-user {
   background:white;

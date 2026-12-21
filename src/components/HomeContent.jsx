@@ -15,7 +15,16 @@
   import hundai from '../assets/hundai.png'
   import wolvs from '../assets/wolvs.png'
   import Toyota from '../assets/Toyota.png'
-
+  import luneta from '../assets/lupa.png'
+  import carro from '../assets/car.png'
+  import mapa from '../assets/map-pinned.png'
+  import brava from '../assets/br.jpg'
+  import boavista from '../assets/bv.jpg'
+  import santoantao from '../assets/sa.jpg'
+  import sal from '../assets/sal.avif'
+  import santiago from '../assets/st.jpg'
+  import soncente from '../assets/sv.jfif'
+ 
   import { useEffect } from 'react'
 
 
@@ -44,85 +53,129 @@
 
     return (
       
-      <div className={props.estado?'bodirazoes':''}>
-        <div className={
-        props.estado === undefined?
-        'bodi-main':
-        props.estado?
-        'bodi-main':
-        ''
-      }>
-              <p  className='titulo'>   O Portal rent a cabbbgr de cabo verde</p >
-                < img className='logoracvpesq'  src={logo} alt="RACV Logo"/>
-                <br/>
-                <label htmlFor="" className='levant_titulo' >Local de levantamento</label><br/>
+      <main className='main-imagem' >
+          <figure>
+            <h1>
+              Explore Cabo verde ao Volante
+            </h1>
+            <h6>
+              Encontre veiculos de aluguer em diferentes ilhas 
+           </h6>
+          </figure>
 
-              <form onSubmit={RequestServidor}>
-                <select
+            
+          <form onSubmit={RequestServidor}>
+              <select
                   className="fitro-locais-geral"
-                  placeholder="Locais"
+                  placeholder="Escolha a ilha"
                   value={locais}
                   type='text'
                   name='locais'
                   onChange={(e) => setLocais(e.target.value)}
-                >
-                <option value="" disabled>Escolha a Ilha</option>
-                <option value="Santo Antão">Santo Antão</option>
-                <option value="São Vicente">São Vicente</option>
-                <option value="São Nicolau">São Nicolau</option>
-                <option value="Sal">Sal</option>
-                <option value="Boavista">Boavista</option>
-                <option value="Maio">Maio</option>
-                <option value="Santiago">Santiago</option>
-                <option value="Fogo">Fogo</option>
-                <option value="Brava">Brava</option>
-                </select>  
-                
-                  <button className='butao' type='submit'>Pesquisar</button>
-              </form>
-                        <img className='logos-home'  src={audi} alt="Audi Logo" />
-              <img className='logos-home'  src={ford} alt="Audi Logo" />
-              <img className='logos-home'  src={hundai} alt="Audi Logo" />
-              <img className='logos-home'  src={renault} alt="Audi Logo" />
-              <img className='logos-home'  src={wolvs} alt="Audi Logo" />
-              <img className='logos-home'  src={Toyota} alt="Audi Logo" />
-          
+                > 
+                  <option value="" disabled>Escolha a Ilha</option>
+                  <option value="Santo Antão">Santo Antão</option>
+                  <option value="São Vicente">São Vicente</option>
+                  <option value="São Nicolau">São Nicolau</option>
+                  <option value="Sal">Sal</option>
+                  <option value="Boavista">Boavista</option>
+                  <option value="Maio">Maio</option>
+                  <option value="Santiago">Santiago</option>
+                  <option value="Fogo">Fogo</option>
+                  <option value="Brava">Brava</option>
+                </select>
+                 
+              <button className='butao' type='submit'>
+                <img src={luneta} alt="" className='icone-button'/>
+                 Pesquisa os veiculos
+              </button>
+            </form>
+        <section className='main-apresentacao' id="missao">
+            <div className='titulo_racv'>  
+                <img className='logoracv'  src={logo} alt="RACV Logo"/>
+                <p >Rent a Car Cabo verde</p>
             </div>
-    
-      <div className={
-        props.estado === undefined?
-        'bodirazoes':
-        props.estado?
-        'bodirazoes':
-        'bodirazoes-opacidade'  
-      }>
-        <br/>
-          <p  className='titulo_um'> RACV <img className='logoracv'  src={logo} alt="RACV Logo"  />
-          <br/><br/><hr/>
-          <br/>
+        <section className='missao'>  
+            <div className='quadro_conteudo_esq'> 
+                <p className='font-racv'>
+                <img className='logo-lupa' src={mapa} alt="RACV Logo"  />
+                    Todas as ilhas cobertas
+                </p> 
+                <br/>
+                Preços e carros de empresas locais em todas as ilhas. Verifica o teu carro. 
+            </div>
 
-          </p >
-                <div className='quadro_conteudo_esq'> 
-                  <p className='font-racv'>
-                    <img className='logo-lupa' src={empresa} alt="RACV Logo"  />
-                  Todas as ilhas cobertas
-                  </p> 
-                  <br/>
-                  Preços e carros de empresas locais em todas as ilhas. Verifica o teu carro em apenas alguns cliques para aluguer
-                </div>
-
+        <div className='quadro_conteudo_dir'>
+          <p className='font-racv'> 
+            <img className='logo-lupa' src={empresa} alt="RACV Logo"  />
+              Descobre os negócios locais
+            </p>
+            <br/>
+            Rent-a-cars pequenas, grandes, independentes e até familiares em Cabo Verde.
+        </div>
                 <div className='quadro_conteudo_dir'>
-                    <p className='font-racv'> 
-                        <img className='logo-lupa' src={lupa} alt="RACV Logo"  />
-                        Apoia os negócios locais
-                  </p>
-                  <br/>
-                  Rent-a-cars pequenas, grandes, independentes e até familiares, para apoiar a economia local em Cabo Verde.
-                </div>
+          <p className='font-racv'> 
+            <img className='logo-lupa' src={lupa} alt="RACV Logo"  />
+             Pesquisas em varias ilhas  
+            </p>
+            <br/>
+            Maiora das empresas de aluguer de viaturas Cabo Verde num só lugar.
+        </div>
+ 
+         </section>
+          </section>
 
-                <br/><br/><hr/>
+          <section className='ilhas' id="ilhas">
+              <div className='titulo_ilhas'>
+                  <h1> Todas as ilhas </h1>         
               </div>
-    </div>
-
+              <picture className='fotos-islands'>
+                  <div className='ilhas01'>
+                      <img src={santoantao} alt=""/> 
+                      <h2> Santo Antao </h2>
+                  </div>
+                  <div className='ilhas01'>
+                      <img src={soncente} alt=""/> 
+                      <h2> Sao Vicente </h2>
+                  </div>
+                  <div className='ilhas01'>
+                      <img src={sal} alt=""/> 
+                      <h2> Sal </h2>
+                  </div>
+                  <div className='ilhas01'>
+                      <img src={santiago} alt=""/> 
+                      <h2> Brava </h2>
+                  </div>
+   
+              </picture>
+          </section>
+          <section className='ilhas'>
+              <div className='titulo_ilhas'>
+                  <h1> Modelos Presentes </h1>         
+              </div>
+              <picture className='fotos-islands'>
+                  <div className='ilhas01'>
+                      <img src={audi} alt=""/> 
+                  </div>
+                  <div className='ilhas01'>
+                      <img src={ford} alt=""/> 
+                  </div>
+                  <div className='ilhas01'>
+                      <img  src={hundai} alt=""/> 
+                  </div>
+                  <div className='ilhas01'>
+                      <img   src={renault} alt=""/> 
+                   </div>
+      
+              </picture>
+          </section>
+      <footer>
+        <h1>dd</h1>
+      </footer>
+ 
+      </main>  
+ 
+      
+     
   );
   }

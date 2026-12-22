@@ -73,8 +73,8 @@ export default function  HomeHead(props) {
     <nav >
         <ul >
             <picture>
-              <img  src={logo} alt="RACV Logo" onClick={home}/>
-              <p className='rent' >Rent a Car Cabo Verde</p>
+                <img  src={logo} alt="RACV Logo" onClick={home}/>
+                <p className='rent' >Rent a Car Cabo Verde</p>
             </picture>
             
             <li >
@@ -86,12 +86,10 @@ export default function  HomeHead(props) {
               <img src={atencao} alt="" className='pic-menu' onClick={home}/>
               <a href="#missao" > Missão</a>
             </li>
-             <a href="#ilhas" onClick={home} >
             <li >
               <img src={ilha} alt="" className='pic-menu' onClick={home} />
-               Ilhas
+              <a href="#ilhas" onClick={home} > Ilhas</a>
             </li>
-            </a>
         </ul>
       </nav>
 

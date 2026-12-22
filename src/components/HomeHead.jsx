@@ -83,11 +83,11 @@ export default function  HomeHead(props) {
               </li>
     
             <li id="inicio">
-              <img src={atencao} alt="" className='pic-menu' />
+              <img src={atencao} alt="" className='pic-menu' onClick={home}/>
               <a href="#missao"> Missão</a>
             </li>
             <li >
-              <img src={ilha} alt="" className='pic-menu' />
+              <img src={ilha} alt="" className='pic-menu' onClick={home} />
               <a href="#ilhas"> Ilhas</a>
             </li>
         </ul>

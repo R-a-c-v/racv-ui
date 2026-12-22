@@ -170,7 +170,7 @@
               </picture>
           </section>
       <footer>
-        <h1>dd</h1>
+        <h1>Criado por Rui Fortes</h1>
       </footer>
  
       </main>  

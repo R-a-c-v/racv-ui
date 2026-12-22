@@ -74,7 +74,7 @@ export default function  HomeHead(props) {
         <ul >
             <picture>
               <img  src={logo} alt="RACV Logo" onClick={home}/>
-              <p className='rent'>Rent a Car Cabo verde</p>
+              <p className='rent'>Rent a Car Cabo Verde</p>
             </picture>
             
             <li >

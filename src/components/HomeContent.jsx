@@ -56,7 +56,7 @@
       <main className='main-imagem' >
           <figure>
             <h1>
-              Explore Cabo verde ao Volante
+              Explore Cabo verde ao Volanteeeee
             </h1>
             <h6>
               Encontre veiculos de aluguer em diferentes ilhas 

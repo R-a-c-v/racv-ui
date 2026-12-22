@@ -654,7 +654,9 @@ background-color: rgb(235, 235, 238);
 nav > ul > li {
     display: none;
   }
-
+ figure > h1{
+  font-size: 2.5em;
+ }
   /* Centraliza o conjunto (imagem + texto) dentro do ul */
   nav > ul {
     display: flex;

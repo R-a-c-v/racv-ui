@@ -7,8 +7,7 @@
   export default function  CarCard({ car, anunciante, nome,ilha,link}) {
 
  
-  alert("CARCARD ESTÁ A EXECUTAR!");
-
+ 
   console.log("DADOS DO VEÍCULO:", car);
     return (
       <div className="car-card">

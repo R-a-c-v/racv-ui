@@ -86,10 +86,12 @@ export default function  HomeHead(props) {
               <img src={atencao} alt="" className='pic-menu' onClick={home}/>
               <a href="#missao" > Missão</a>
             </li>
+             <a href="#ilhas" onClick={home} >
             <li >
               <img src={ilha} alt="" className='pic-menu' onClick={home} />
-              <a href="#ilhas" onClick={home} > Ilhas</a>
+               Ilhas
             </li>
+            </a>
         </ul>
       </nav>
 

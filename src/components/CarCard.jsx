@@ -6,10 +6,10 @@
   }
   export default function  CarCard({ car, anunciante, nome,ilha,link}) {
 
+ 
+  alert("CARCARD ESTÁ A EXECUTAR!");
+
   console.log("DADOS DO VEÍCULO:", car);
-  console.log("MARCA:", car?.marca);
-  console.log("MODELO:", car?.modelo);
-  console.log("FOTOGRAFIA:", car?.fotografia);
     return (
       <div className="car-card">
         <div>   

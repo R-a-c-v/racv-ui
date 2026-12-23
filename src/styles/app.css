@@ -138,7 +138,7 @@ nav ul li a:hover{
   background-position: right center;
 }
 .main-apresentacao{
-  margin-top: 190px;
+  margin-top: 205px;
   min-height:470px;
  
   background-color:rgba(255, 255, 255, 0.19);
@@ -149,30 +149,28 @@ figure{
   backdrop-filter: blur(2px);
   width: 90%;          /* Adapta-se a ecrãs pequenos sem estourar */
   max-width: 850px;    /* Fica com a mesma largura máxima do form logo abaixo */
-  margin: 0 auto 24px auto; /* Centra na horizontal (auto) e dá 24px de espaço em baixo */
+  margin: 0 auto 0 auto; /* Centra na horizontal (auto) e dá 24px de espaço em baixo */
   padding: 20px;       /* Dá respiro interno entre o texto e o fundo cinzento */
   box-sizing: border-box;
-  border-radius: 16px;
- }
+  }
  
 figure   > h1 {
   font-family: var(--font-primary); 
   font-size: 58px;                          /* tamanho grande */
   font-weight: 700;                         /* mais grosso */
   color:  var(--racv-primary);                           /* cor chamativa */                                   /* todas letras maiúsculas */
-  text-align: left;
+  text-align: center;
   text-shadow: 2px 2px 5px rgb(0, 0, 0);
 }
-figure  > h6 {
+figure  > p {
   font-family: var(--font-primary); 
-  font-weight: 700;                         /* mais grosso */
-  color:  var(--racv-primary);                           /* cor chamativa */               /* todas letras maiúsculas */
-  text-align: left;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
-  margin: 0px;
+  font-weight: bolder;                         /* mais grosso */
+  color:  var(--racv-primary);
+  font-size: 24px;                             /* cor chamativa */               /* todas letras maiúsculas */
+  text-align: center;
+  text-shadow: 1px 1px 1px white;
  
-
-}
+ }
 form{
   display: flex;           /* Coloca os 2 selects e o botão lado a lado */
   flex-wrap: wrap;         /* Desce de linha suavemente no telemóvel */
@@ -720,7 +718,7 @@ nav > ul > li {
     text-align: center;
   }
   .main-apresentacao{
-  margin-top: 190px;
+  margin-top: 200px;
   height:570px;
  
   background-color:rgba(255, 255, 255, 0.19);

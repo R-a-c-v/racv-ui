@@ -45,7 +45,7 @@
       try {
           const res = await fetch(`${ANUNCIANTE_API}/pesquisa_principal_inicio?veiculo=${veiculo}&locais=${locais}`);
           const json = await res.json(); // pega os dados
-          console.log(json)
+          console.log("olime",json)
           navigate("/pesquisa", { state: json }); // passa diretamente o json para a rota
       } catch (error) {
         console.log(error)
@@ -59,9 +59,9 @@
             <h1>
               Explore Cabo verde ao Volante 
             </h1>
-            <h6>
+            <p>
               Encontre veiculos de aluguer em diferentes ilhas 
-           </h6>
+           </p>
           </figure>
 
             

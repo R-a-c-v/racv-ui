@@ -56,7 +56,13 @@ export default function  HomeHead(props) {
       url("/registrar")   
     }
   }
-    
+  
+  function home()
+  {
+    console.log("kdk")
+    url("/")      
+  }
+  
   function sair(){
     localStorage.clear()
     url("/")    

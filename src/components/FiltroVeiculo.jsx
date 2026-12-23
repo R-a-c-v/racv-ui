@@ -51,7 +51,6 @@ export default function FiltroVeiculo() {
 useEffect(()=>
   {
     if (primeiraPesquisa) {
-      
   if (primeiraPesquisa && state?.localizacao?.length > 0) {
     setLocal(state.localizacao[0].ilha);
     setResultado(state.localizacao.length);
@@ -60,6 +59,7 @@ useEffect(()=>
     setResultado(0);
     setPrimeiraPesquisa(false);
   }
+         // não executa na primeira render
   }},[])
 useEffect(() => {
   

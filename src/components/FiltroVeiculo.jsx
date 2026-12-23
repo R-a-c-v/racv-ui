@@ -231,15 +231,7 @@ return (
       <br />
       <br />
 
-        <div className="entidades-levantamento">
-          <p className='filt text-titulo'>Local Levantamento</p>
-          <br></br>
-          <p className=' text-titulo'></p>
-          <p className='text-titulo'>
-             {localLevantamento?pesquisaIlha():ilhaPesquisada()}
-          </p>
-          <button className="modificar-btn"onClick={()=>{setLocalLevantamento(!localLevantamento)}} >Modificar </button>
-        </div>   
+ 
         <div className='filtro-card'>
 
           {/* Preço */}
@@ -332,7 +324,15 @@ return (
 
         </div>  
       </div>
-
+      <div className="entidades-levantamento">
+          <p className='filt text-titulo'>Local Levantamento</p>
+          <br></br>
+          <p className=' text-titulo'></p>
+          <p className='text-titulo'>
+             {localLevantamento?pesquisaIlha():ilhaPesquisada()}
+          </p>
+          <button className="modificar-btn"onClick={()=>{setLocalLevantamento(!localLevantamento)}} >Modificar </button>
+      </div>   
       {/* Formulário de pesquisa */}
       <div className='filtragem-radio'>
 

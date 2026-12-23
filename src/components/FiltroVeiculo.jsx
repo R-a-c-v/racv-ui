@@ -52,11 +52,14 @@ useEffect(()=>
   {
     if (primeiraPesquisa) {
       
-      setLocal(state.localizacao[0].ilha)
-      console.log("Local",local)
-      setResultado(state.localizacao.length)
-      setPrimeiraPesquisa(false)
-         // não executa na primeira render
+  if (primeiraPesquisa && state?.localizacao?.length > 0) {
+    setLocal(state.localizacao[0].ilha);
+    setResultado(state.localizacao.length);
+    setPrimeiraPesquisa(false);
+  } else if (primeiraPesquisa) {
+    setResultado(0);
+    setPrimeiraPesquisa(false);
+  }
   }},[])
 useEffect(() => {
   

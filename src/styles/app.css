@@ -659,8 +659,7 @@ html, body {
 }
 .quadro-filtro {
      display: flex;
-     width: 100%;
-     background-color: blue;
+     background-color: rgb(227, 227, 230, 1);
 }
 body{
 background-color: rgb(235, 235, 238);

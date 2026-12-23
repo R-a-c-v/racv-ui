@@ -70,28 +70,28 @@ export default function  HomeHead(props) {
   
   return (
 
-    <nav >
-        <ul >
-            <picture>
-                <img  src={logo} alt="RACV Logo" onClick={home}/>
-                <p className='rent' >Rent a Car Cabo Verde</p>
-            </picture>
-            
-            <li >
-              <img src={casa} alt="" className='pic-menu' />
-              <a href="https://github.com/Ruifortescv" target="_blank"> Rui fortes</a>
-              </li>
-    
-            <li id="inicio">
-              <img src={atencao} alt="" className='pic-menu' onClick={home}/>
-              <a href="#missao" > Missão</a>
-            </li>
-            <li >
-              <img src={ilha} alt="" className='pic-menu' onClick={home} />
-              <a href="#ilhas" onClick={home} > Ilhas</a>
-            </li>
-        </ul>
-      </nav>
+ <nav>
+  <div className="logo-box" onClick={home}>
+    <img src={logo} alt="RACV Logo" />
+    <p className="renta">Rent a Car Cabo Verde</p>
+  </div>
+
+  <ul>
+ 
+    <li id="inicio">
+      <img src={atencao} alt="" className="pic-menu" />
+      <a href="#missao">Missão</a>
+    </li>
+    <li>
+      <img src={ilha} alt="" className="pic-menu" />
+      <a href="#ilhas" onClick={home}>Ilhas</a>
+    </li>
+        <li>
+      <img src={casa} alt="" className="pic-menu" />
+      <a href="https://github.com" target="_blank">Rui fortes</a>
+    </li>
+  </ul>
+</nav>
 
   )
 }

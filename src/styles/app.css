@@ -20,43 +20,81 @@
   --font-primary: 'Inter', sans-serif;  
   --font-secondary: 'Playfair Display', serif;
 }
-
-nav{
-      
-  display: inline-block ;
+nav {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   background: #102B4E;
   height: 85px;
   width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
   color: white;
 }
-ul{
-    margin-right: 24vw;
- 
-}
-picture{
-  display: inline-block;
-   
-}
-  
-picture > img {
 
-   width: 200px;
-   height: 50px;
-   display:inline-block;
-   margin-left: 3vw;
-   margin-top: 0.2vw;
-   margin: auto;
-
+.logo-box {
+  position: absolute;
+  left: 30px;
+  display: flex;
+  flex-direction: column; /* coloca a imagem em cima e o texto por baixo */
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
 }
+
+.logo-box img {
+  width: 160px;
+  height: 45px;
+  object-fit: contain;
+  display: block;
+}
+
+.renta {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 1em;
+  font-weight: bolder;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+   font-weight: 700;
+}
+
+.pic-menu {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
 .pic-menu{
     margin-right: 0.4vw;
 }
 picture   > p {
 
   font-family: var(--font-secondary);
-  margin-left: 4vw;
+  margin-left: 2vw;
   font-size: 1em;
-   font-weight: 700;
+   font-weight: bolder;
 }
 nav > ul > li {
   list-style-position: none;
@@ -69,6 +107,11 @@ nav > ul > li {
   padding-bottom: 1.5vh;
   font-size: 1.3em;
 }
+nav > ul > li > a{
+      text-decoration: none;
+    color: inherit;
+
+}
 
 li:hover {
    border-bottom-color:var(--racv-accent) ;
@@ -78,10 +121,13 @@ li:hover .pic-menu {
     background-color:var(--racv-accent) ;/* Preenche toda a área transparente */
  
 }
-nav > ul > li > a{
-      text-decoration: none;
-    color: inherit;
+nav ul li a:hover{
+  color: var(--racv-accent);
 
+}
+.logo-box:hover{
+   box-shadow: 1px 2px 2px   var(--racv-accent);
+ 
 }
 .main-imagem{
   
@@ -136,7 +182,7 @@ form{
 
   background: white;
   width: 90%;              /* Ocupa 90% no telemóvel sem estourar */
-  max-width: 650px;        /* Trava a largura máxima no computador */
+  max-width: 600px;        /* Trava a largura máxima no computador */
   min-height: 90px;        /* Cresce no telemóvel sem cortar nada */
   padding: 15px;
   box-sizing: border-box;
@@ -159,7 +205,8 @@ form{
   font-family: var(--font-secondary);
   color: var(--racv-primary);
   font-weight: bolder;
-  border-right: 5px solid #cccccc;
+  border-right: 1px solid #cccccc;
+  text-align: center;
    } 
  button.butao {
   width: 240px;
@@ -654,23 +701,19 @@ background-color: rgb(235, 235, 238);
 nav > ul > li {
     display: none;
   }
- figure > h1{
-  font-size: 2.5em;
- }
-  /* Centraliza o conjunto (imagem + texto) dentro do ul */
-  nav > ul {
-    display: flex;
-    justify-content: center;
-    padding: 0; /* Remove o recuo padrão de listas */
-    width: 100%;
+  nav {
+    flex-direction: column;
+    height: auto;
+     gap: 14px;
   }
 
-  /* Empilha a imagem e o parágrafo ao centro */
-  picture {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
+  .logo-box {
+    position: static; /* sai do canto esquerdo e vem para o centro */
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .rent {

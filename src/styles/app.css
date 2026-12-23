@@ -658,8 +658,9 @@ html, body {
   min-height: 100%;
 }
 .quadro-filtro {
-   display: inline;
-    background-color: rgb(227, 227, 230, 1);
+     display: flex;
+     width: 100%;
+     background-color: rgb(227, 227, 230, 1);
 }
 body{
 background-color: rgb(235, 235, 238);

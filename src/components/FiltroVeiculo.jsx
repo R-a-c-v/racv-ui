@@ -14,6 +14,7 @@ import boavista from '../assets/bv.jpg'
 import santiago from '../assets/st.jpg'
 import fogo from '../assets/fg.jpg'
 import brava from '../assets/br.jpg'
+import maio from '../assets/maio.jpeg'
 
 
 
@@ -24,6 +25,7 @@ export default function FiltroVeiculo() {
   const anunciantes = "Teus Anuncios"
   const anuncios = "Empresas"
   const [ativo, setAtivo] = useState(false);
+  const [regiao, setregiao] = useState(() => localStorage.getItem('filtro_ilha') || '');
 
   const navigate = useNavigate();
 
@@ -194,7 +196,8 @@ function RequestServidorCambio(){
     }
   }
   function mostrarImagem(){
-
+      const local = localStorage.getItem('filtro_ilha');
+       console.log("fffffffff ",local)
       if (local=="Santo Antão"){
              return sa
       } 
@@ -214,22 +217,27 @@ function RequestServidorCambio(){
           return boavista
         
       } 
+         if ( local=="Maio"){
+          return maio
+        
+      } 
       if (local=="Santiago" ){
           return santiago
+        console.log("brava",santiago)
+
       }
       if (local=="Fogo" ){
           return fogo
       }
       if (local=="Brava" ){
-         return brava
-      } 
-       if (local==" d" ){
-        
-      }     
+        return brava
+        } 
+ 
 
   }
   // Função para buscar anunciantes
   function pesquisaIlha(){
+   
    return <form onSubmit={RequestServidor} className='quadro-filtro'>
       <section className='pesq-geral'>
         <select
@@ -252,6 +260,7 @@ function RequestServidorCambio(){
         <button className='butao' type='submit'>Pesquisar</button>
       </section>
   </form>
+   
 }
  function  ilhaPesquisada(){
   
@@ -349,14 +358,26 @@ return (
           <div className='f'>
             <label className='text-titulo'>Preço</label>
             <hr /><br />
-            <select className='categ-precoMin ' value={precoMin} onChange={e => setPrecoMin(e.target.value)}>
-              <option value={0} >Até</option>
-              <option value={1000} >{parseFloat(1000 / CambioValor(moeda)).toFixed(1)}$</option>
-              <option value={5000}>{parseFloat(5000 / CambioValor(moeda)).toFixed(1)}$</option>
-              <option value={6000 }>{parseFloat(6000 / CambioValor(moeda)).toFixed(1)}$</option>
-              <option value={7000 }>{parseFloat(7000 / CambioValor(moeda)).toFixed(1)}$</option>
-              <option value={8000 }>{parseFloat(8000 / CambioValor(moeda)).toFixed(1)}$</option>
-              <option value={10000}>{parseFloat(10000 / CambioValor(moeda)).toFixed(1)}$</option>
+            <select className='categ-precoMin' value={precoMin} onChange={e => setPrecoMin(e.target.value)}>
+              <option value={0}>Até</option>
+              <option value={1000}>
+                {moeda > 0 ? `${(1000 / CambioValor(moeda)).toFixed(1)}$` : 'Sob consulta'}
+              </option>
+              <option value={5000}>
+                {moeda > 0 ? `${(5000 / CambioValor(moeda)).toFixed(1)}$` : 'Sob consulta'}
+              </option>
+              <option value={6000}>
+                {moeda > 0 ? `${(6000 / CambioValor(moeda)).toFixed(1)}$` : 'Sob consulta'}
+              </option>
+              <option value={7000}>
+                {moeda > 0 ? `${(7000 / CambioValor(moeda)).toFixed(1)}$` : 'Sob consulta'}
+              </option>
+              <option value={8000}>
+                {moeda > 0 ? `${(8000 / CambioValor(moeda)).toFixed(1)}$` : 'Sob consulta'}
+              </option>
+              <option value={10000}>
+                {moeda > 0 ? `${(10000 / CambioValor(moeda)).toFixed(1)}$` : 'Sob consulta'}
+              </option>
             </select>
 
           </div>

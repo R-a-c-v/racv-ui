@@ -10,7 +10,7 @@ export default function CarAnunciante({ dado }) {
 
   // Garante que é um array e que tem pelo menos um item
   if (!Array.isArray(listaAnunciantes) || listaAnunciantes.length === 0) {
-    return <div>Nenhum anunciante encontrado</div>;
+    return <div> </div>;
   }
 
   return (

@@ -41,11 +41,14 @@
     const [pesquisa, setPesquisa] = useState([]);
       const lista = []
     async function RequestServidor(e) {
-    e.preventDefault(); // evita reload da página
-      try {
+    e.preventDefault();
+    localStorage.setItem('filtro_ilha', locais);
+    
+    try {
+          
           const res = await fetch(`${ANUNCIANTE_API}/pesquisa_principal_inicio?veiculo=${veiculo}&locais=${locais}`);
           const json = await res.json(); // pega os dados
-          console.log("olime",json)
+         
           navigate("/pesquisa", { state: json }); // passa diretamente o json para a rota
       } catch (error) {
         console.log(error)
@@ -100,7 +103,7 @@
             <div className='quadro_conteudo_esq'> 
                 <p className='font-racv'>
                 <img className='logo-lupa' src={mapa} alt="RACV Logo"  />
-                    Todas as ilhas cobertas
+                      Ilhas cobertas
                 </p> 
                 <br/>
                 Preços e carros de empresas locais em todas as ilhas. Verifica o teu carro. 

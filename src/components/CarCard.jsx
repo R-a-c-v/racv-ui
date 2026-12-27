@@ -21,13 +21,14 @@ import pic from '/images.png'
                 e.currentTarget.src = pic;      // usa a variável pic diretamente
               }}
         />
-        <h4 className="div-marca"> {car.marca?car.marca:"Não identificado"}</h4>
+        <h4 className="div-marca"> {car.marca && car.marca !== "None" && car.marca !== "null" ? car.marca : "Não identificado"}</h4>
         </div>
         <div className="car-bodi">
-          <p><span className='titulo_anunc'>Assentos</span>: {car.numero_passageiro?car.numero_passageiro:"Não informado"}</p><br/>
-          <p><span className='titulo_anunc'>Transmissao</span>: {car.transmissao?car.transmissao:"Não identificada"}</p><br/>
-          <p><span className='titulo_anunc'>Modelo</span>: {car.modelo?car.modelo:"Não identificado"}</p><br/>
-          <p><span className='titulo_anunc'>Ar Condicionado</span>: {car.ar_condicionado ?car.ar_condicionado : "Não Informado" }</p><br/>
+         <p><span className='titulo_anunc'>Assentos</span>: {car.numero_passageiro && car.numero_passageiro !== "None" && car.numero_passageiro !== "null" ? car.numero_passageiro : "Não informado"}</p><br/>
+        <p><span className='titulo_anunc'>Transmissao</span>: {car.transmissao && car.transmissao !== "None" && car.transmissao !== "null" ? car.transmissao : "Não identificada"}</p><br/>
+        <p><span className='titulo_anunc'>Modelo</span>: {car.modelo && car.modelo !== "None" && car.modelo !== "null" ? car.modelo : "Não identificado"}</p><br/>
+        <p><span className='titulo_anunc'>Ar Condicionado</span>: {car.ar_condicionado && car.ar_condicionado !== "None" && car.ar_condicionado !== "null" ? car.ar_condicionado : "Não Informado"}</p><br/>
+
         </div>
         <div className="car-link">
           <h4>Empresa:</h4>

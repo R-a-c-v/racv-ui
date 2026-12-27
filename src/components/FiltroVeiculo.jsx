@@ -4,14 +4,26 @@ import '../styles/app.css';
 import sa from '/sa.jpeg'
 
 import CarList from "../components/CarList";
-import CarCard from './CarCard';
+import CarAnunciatnte from '../components/CarAnunciatnte'
+
+import santoantao from '../assets/sa.jpg'
+import soncente from '../assets/sv.jfif'
+import saonicolau from '../assets/sn.jpg'
+import sal from '../assets/sal.avif'
+import boavista from '../assets/bv.jpg'
+import santiago from '../assets/st.jpg'
+import fogo from '../assets/fg.jpg'
+import brava from '../assets/br.jpg'
+
+
 
 export default function FiltroVeiculo() {
   const { state } = useLocation() || {};
   const { cotacao } = useLocation() || {};
   const [moeda, setMoeda] = useState(""); // "euros", "dolares" ou "escudos"
   const anunciantes = "Teus Anuncios"
-  const anuncios = "Anunciantes"
+  const anuncios = "Empresas"
+  const [ativo, setAtivo] = useState(false);
 
   const navigate = useNavigate();
 
@@ -19,6 +31,7 @@ export default function FiltroVeiculo() {
   // Estados do filtro
   const [primeiraRender, setPrimeiraRender] = useState(true);
   const [primeiraPesquisa, setPrimeiraPesquisa] = useState(true);
+  const [aberto, fechado] = useState(false);
 
   const [veiculo, setVeiculo] = useState("");
   const [local, setLocal] = useState("");
@@ -161,9 +174,12 @@ function RequestServidorCambio(){
         const json = await res.json();
         setResultado(json.localizacao.length);
         navigate("/pesquisa", { state: json }); 
+              
+
       } catch (error) {
         console.error("Erro na pesquisa:", error);
       }
+ 
     //}
   }
   async function RequestAnunciantes(e) {
@@ -177,10 +193,45 @@ function RequestServidorCambio(){
       console.error("Erro na pesquisa:", error);
     }
   }
+  function mostrarImagem(){
+
+      if (local=="Santo Antão"){
+             return sa
+      } 
+
+      if ( local=="São Vicente" ){
+             return soncente
+        
+      } 
+      if (local=="São Nicolau" ){
+          return saonicolau
+      } 
+      if (local=="Sal" ){
+          return sal
+        
+      } 
+      if ( local=="Boa Vista"){
+          return boavista
+        
+      } 
+      if (local=="Santiago" ){
+          return santiago
+      }
+      if (local=="Fogo" ){
+          return fogo
+      }
+      if (local=="Brava" ){
+         return brava
+      } 
+       if (local==" d" ){
+        
+      }     
+
+  }
   // Função para buscar anunciantes
   function pesquisaIlha(){
    return <form onSubmit={RequestServidor} className='quadro-filtro'>
-      <section>
+      <section className='pesq-geral'>
         <select
           className="filtro-ilha"
           name="local"
@@ -202,40 +253,28 @@ function RequestServidorCambio(){
       </section>
   </form>
 }
- function ilhaPesquisada(){
+ function  ilhaPesquisada(){
   
-  return  (
-    <div>
-    <span 
-      style={{           
-        position: 'absolute',
-        top: '180px',
-        left: '260px',
-        color: 'white',
-        fontSize: '30px',
-        fontWeight: 'bold',
-        textShadow: '1px 1px 3px black'
-      }}>
+    return  (
+      <div>
+      <span className='ilha-pesquisada' >
     
-      {local } 
-   </span>
-  <img className='img-ilha-levantamento' src={sa} alt="sa"></img> 
-</div>  
-)
- }
+        {local } 
+      </span>
+    <img className='img-ilha-levantamento' src={mostrarImagem()} alt="sa"></img> 
+  </div>  
+  )
+  }
 
 return (
     <div className='quadro-filtro'>
       
       <div className='btn-pesq'>
-      <br />
-      <br />
-
  
         <div className='filtro-card'>
 
           {/* Preço */}
-        <form>
+        <form className='precario'>
           <div className='f'>
             <label className='text-titulo'>Preço</label>
             <hr/><br />
@@ -324,31 +363,36 @@ return (
 
         </div>  
       </div>
-      <div className="entidades-levantamento">
-          <p className='filt text-titulo'>Local Levantamento</p>
-          <br></br>
-          <p className=' text-titulo'></p>
-          <p className='text-titulo'>
-             {localLevantamento?pesquisaIlha():ilhaPesquisada()}
-          </p>
-          <button className="modificar-btn"onClick={()=>{setLocalLevantamento(!localLevantamento)}} >Modificar </button>
-      </div>   
-      {/* Formulário de pesquisa */}
-      <div className='filtragem-radio'>
+      <div className='search_islands'>
+          <div className="entidades-levantamento">
+              <div className='texto'>
+                  <p className='text-titulo'>
+                      {localLevantamento?pesquisaIlha():ilhaPesquisada()}
+                  </p>
+                  <div className='divid'>
+                    <p className='lev-local'>
+                        ILHA
+                    </p> 
+                    <div className='button-mod'>
+                        <button className="modificar-btn" onClick={()=>{ setAtivo(!ativo) ;setLocalLevantamento(!localLevantamento)}} >{ativo ? "Voltar":"Modificar"} </button>
 
-         <button  className="anuncio-btn" onClick={RequestServidor}>Anuncios</button>        
-         <button className="anunciantes-btn" onClick={RequestAnunciantes}>{token?anunciantes:anuncios}</button>              
- 
-      </div>
-      
-      
-      <br />
-      <br />
+                    </div>
+                  </div>
 
-      <div>{resultado} Resultados encontrados</div>
+              </div>  
+              <div className='filtragem-radio'>
+                      <button  className="anuncio-btn" onClick={RequestServidor} >Anuncios</button>        
+                      <button className="anunciantes-btn" onClick={RequestAnunciantes}>{token?anunciantes:anuncios}</button>              
+              </div>
+                <div>{resultado} Resultados encontrados</div>
       <hr />
-      
-      <br />
+          </div>   
+         <CarList/> 
+         <CarAnunciatnte/>
+      {/* Formulário de pesquisa */}
+ 
+ 
+      </div> 
     </div>
   );
 }

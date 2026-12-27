@@ -1,13 +1,19 @@
 import React from 'react'
 import logo from '/rentcv.jpg'
+import pic from '/images.png'
 import '../styles/app.css'
 export default function  AnuncCard({ anunciante,nome,ilha,link}) {
+ 
   return (
     <div className="anunc-card">
       <div>
       <img
         src={logo}
         className="anunc-img"  
+         onError={(e) => {
+    e.currentTarget.onerror = null; // evita loop infinito
+    e.currentTarget.src = pic;      // usa a variável pic diretamente
+  }}
       />
       <h4 className="div-marca"> {anunciante.nome}</h4>
       </div>

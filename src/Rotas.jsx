@@ -18,8 +18,8 @@ export default function Rotas() {
   return (
     <div >
       <Routes>
-        <Route   path="/anunciante" element={<><HomeHead/><FiltroVeiculo/><CarAnunciante/></>}/>
-        <Route   path="/pesquisa" element={<><HomeHead/><FiltroVeiculo/><CarList/></>}/>
+        <Route   path="/anunciante" element={<><HomeHead/><FiltroVeiculo/> </>}/>
+        <Route   path="/pesquisa" element={<><HomeHead/><FiltroVeiculo/></>}/>
         <Route   path="/" element={<Home/>}/>
         <Route   path="/Login" element={<Login/>}/>
         <Route   path="/registrar" element={<Registar/>}/>

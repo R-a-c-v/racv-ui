@@ -1,24 +1,26 @@
 import React from 'react';
-import CarCard from './CarCard';
 import AnuncCard from './AnuncCard';
 import { useLocation } from 'react-router-dom';
 
 export default function CarAnunciante({ dado }) {
-  const {state } = useLocation() || {};
+  const { state } = useLocation() || {};
 
-  console.log("data",state)
-  // caso não exista props.dado
-  if (!state) return <div>Nenhum anunciante encontrado</div>;
+  // Usa o state da rota ou, caso não exista, a prop 'dado'
+  const listaAnunciantes = state || dado;
 
-  return (  
-    <div className='lista-anunc'>
-      {state.map((anunciante, index) => (
+  // Garante que é um array e que tem pelo menos um item
+  if (!Array.isArray(listaAnunciantes) || listaAnunciantes.length === 0) {
+    return <div>Nenhum anunciante encontrado</div>;
+  }
+
+  return (
+    <div className="lista-anunc">
+      {listaAnunciantes.map((anunciante, index) => (
         <AnuncCard
-          key={`${anunciante.id_anunciante}-${index}`}
+          key={anunciante.id_anunciante ?? index}
           anunciante={anunciante}
         />
       ))}
     </div>
   );
-
 }

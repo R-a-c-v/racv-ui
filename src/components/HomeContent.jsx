@@ -131,6 +131,8 @@
                   <h1> Todas as ilhas </h1>         
               </div>
               <picture className='fotos-islands'>
+                  <div>
+                   </div>
                   <div className='ilhas01'>
                       <img src={santoantao} alt=""/> 
                       <h2> Santo Antao </h2>
@@ -146,9 +148,11 @@
                   <div className='ilhas01'>
                       <img src={santiago} alt=""/> 
                       <h2> Brava </h2>
+
                   </div>
-   
-              </picture>
+                  <div>
+                   </div>
+               </picture>
           </section>
           <section className='ilhas'>
               <div className='titulo_ilhas'>
